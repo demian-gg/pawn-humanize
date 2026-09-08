@@ -13,9 +13,9 @@ provides a collection of functions that turn machine-friendly data into formats
 that are easier for humans to read and understand.
 
 Whether you need to turn color codes into recognizable color names, display
-numbers with delimiters, convert numbers into words or format ordinals. This
-library handles the little details that make your output feel natural and
-readable.
+numbers with delimiters, convert numbers into words, or format numbers as
+ordinals, this library handles the little details that make your output feel
+natural and readable.
 
 ### Installation
 
@@ -71,7 +71,7 @@ HumanizeColor(color, dest[], maxLength = sizeof dest)
 ```
 
 ```C
-HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, delimiter[] = ",")
+HumanizeNumberDelimited(number, dest[], maxLength = sizeof dest, delimiter[] = ",")
 ```
 
 #### HumanizeNumberWords()
@@ -86,7 +86,7 @@ HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, delimiter[] = 
 HumanizeNumberWords(number, dest[], maxLength = sizeof dest)
 ```
 
-#### HumanizeOrdinal()
+#### HumanizeNumberOrdinal()
 
 ```
 0 -> 0th
@@ -98,7 +98,7 @@ etc...
 ```
 
 ```C
-HumanizeOrdinal(number, dest[], maxLength = sizeof dest)
+HumanizeNumberOrdinal(number, dest[], maxLength = sizeof dest)
 ```
 
 ### License

@@ -192,10 +192,10 @@ stock HumanizeColor(color, dest[], maxLength = sizeof dest)
 
 /**
  * <summary>
- * Formats an integer with a delimiter between each group of three digits.
+ * Formats a number with a delimiter between each group of three digits.
  * </summary>
  *
- * <param name="integer">The integer to format.</param>
+ * <param name="number">The number to format.</param>
  * <param name="dest">The buffer in which to store the formatted number.</param>
  * <param name="maxLength">The capacity of the destination buffer.</param>
  * <param name="delimiter">The delimiter to insert between digit groups.</param>
@@ -208,11 +208,11 @@ stock HumanizeColor(color, dest[], maxLength = sizeof dest)
  * -100000 -> "-100,000"
  * </example>
  */
-stock HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, const delimiter[] = ",")
+stock HumanizeNumberDelimited(number, dest[], maxLength = sizeof dest, const delimiter[] = ",")
 {
     new string[14 + 1], cursor;
 
-    valstr(string, integer);
+    valstr(string, number);
 
     cursor = strlen(string) - 3;
     while(cursor > 0)
@@ -234,10 +234,10 @@ stock HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, const de
 
 /**
  * <summary>
- * Converts an integer to its English-language representation.
+ * Converts a number to its English-language representation.
  * </summary>
  *
- * <param name="number">The integer to convert.</param>
+ * <param name="number">The number to convert.</param>
  * <param name="dest">The buffer in which to store the resulting words.</param>
  * <param name="maxLength">The capacity of the destination buffer.</param>
  *
@@ -304,10 +304,10 @@ stock HumanizeNumberWords(number, dest[], maxLength = sizeof dest)
 
 /**
  * <summary>
- * Formats a non-negative integer as an ordinal number.
+ * Formats a non-negative number as an ordinal number.
  * </summary>
  *
- * <param name="number">The integer to format.</param>
+ * <param name="number">The number to format.</param>
  * <param name="dest">The buffer in which to store the ordinal.</param>
  * <param name="maxLength">The capacity of the destination buffer.</param>
  *
@@ -321,7 +321,7 @@ stock HumanizeNumberWords(number, dest[], maxLength = sizeof dest)
  * 4 -> "4th"
  * </example>
  */
-stock HumanizeOrdinal(number, dest[], maxLength = sizeof dest)
+stock HumanizeNumberOrdinal(number, dest[], maxLength = sizeof dest)
 {
     dest[0] = EOS;
 
@@ -349,3 +349,5 @@ stock HumanizeOrdinal(number, dest[], maxLength = sizeof dest)
 
     return 1;
 }
+// Alias for backward compatibility.
+#define HumanizeOrdinal HumanizeNumberOrdinal

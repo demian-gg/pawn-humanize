@@ -34,14 +34,6 @@ static AssertIntegerEquals(const testName[], actual, expected)
     }
 }
 
-static AssertOrdinal(number, const expected[])
-{
-    new result[16];
-
-    AssertIntegerEquals("ordinal return value", HumanizeOrdinal(number, result), 1);
-    AssertStringEquals("ordinal value", result, expected);
-}
-
 main()
 {
     // ---
@@ -132,22 +124,45 @@ main()
     AssertStringEquals("HumanizeNumber alias", words, "forty-two");
 
     // ---
-    // HumanizeOrdinal()
+    // HumanizeNumberOrdinal()
     // ---
 
-    AssertOrdinal(0, "0th");
-    AssertOrdinal(1, "1st");
-    AssertOrdinal(2, "2nd");
-    AssertOrdinal(3, "3rd");
-    AssertOrdinal(4, "4th");
-    AssertOrdinal(11, "11th");
-    AssertOrdinal(12, "12th");
-    AssertOrdinal(13, "13th");
-    AssertOrdinal(21, "21st");
-    AssertOrdinal(112, "112th");
-
     new ordinal[16];
-    AssertIntegerEquals("negative ordinal", HumanizeOrdinal(-1, ordinal), 0);
+
+    HumanizeNumberOrdinal(0, ordinal);
+    AssertStringEquals("zero ordinal", ordinal, "0th");
+
+    HumanizeNumberOrdinal(1, ordinal);
+    AssertStringEquals("first ordinal", ordinal, "1st");
+
+    HumanizeNumberOrdinal(2, ordinal);
+    AssertStringEquals("second ordinal", ordinal, "2nd");
+
+    HumanizeNumberOrdinal(3, ordinal);
+    AssertStringEquals("third ordinal", ordinal, "3rd");
+
+    HumanizeNumberOrdinal(4, ordinal);
+    AssertStringEquals("fourth ordinal", ordinal, "4th");
+
+    HumanizeNumberOrdinal(11, ordinal);
+    AssertStringEquals("eleventh ordinal", ordinal, "11th");
+
+    HumanizeNumberOrdinal(12, ordinal);
+    AssertStringEquals("twelfth ordinal", ordinal, "12th");
+
+    HumanizeNumberOrdinal(13, ordinal);
+    AssertStringEquals("thirteenth ordinal", ordinal, "13th");
+
+    HumanizeNumberOrdinal(21, ordinal);
+    AssertStringEquals("twenty-first ordinal", ordinal, "21st");
+
+    HumanizeNumberOrdinal(112, ordinal);
+    AssertStringEquals("one hundred twelfth ordinal", ordinal, "112th");
+
+    AssertIntegerEquals("negative ordinal", HumanizeNumberOrdinal(-1, ordinal), 0);
+
+    HumanizeOrdinal(42, ordinal);
+    AssertStringEquals("HumanizeOrdinal alias", ordinal, "42nd");
 
     // ---
     // Summary
