@@ -1,6 +1,5 @@
 # Dependencies
 dependencies/
-pawn.lock
 
 # Build output
 *.amx

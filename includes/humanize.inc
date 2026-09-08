@@ -208,7 +208,7 @@ stock HumanizeColor(color, dest[], maxLength = sizeof dest)
  * -100000 -> "-100,000"
  * </example>
  */
-stock HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, delimiter[] = ",")
+stock HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, const delimiter[] = ",")
 {
     new string[14 + 1], cursor;
 

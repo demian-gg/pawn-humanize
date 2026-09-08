@@ -1,9 +1,28 @@
 {
 	"user": "demian-gg",
 	"repo": "pawn-humanize",
-	"entry": "test.pwn",
-	"output": "test.amx",
+	"entry": "tests/humanize.pwn",
+	"output": "tests/humanize.amx",
+	"include_path": "includes",
+	"preset": "samp",
+	"local": false,
+	"experimental": {
+		"build_file": false
+	},
+	"build": {
+		"compiler": {
+			"preset": "samp"
+		},
+		"includes": [
+			"includes"
+		]
+	},
+	"runtime": {
+		"version": "0.3.7",
+		"mode": "main",
+		"rcon_password": "test"
+	},
 	"dependencies": [
-		"sampctl/samp-stdlib"
+		"pawn-lang/samp-stdlib"
 	]
 }

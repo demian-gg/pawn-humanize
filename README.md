@@ -24,7 +24,8 @@ your workflow:
 
 #### Installing manually
 
-1\. Download the `humanize.inc` file and place it in your `includes` folder.  
+1\. Download the `includes/humanize.inc` file and place it in your server's 
+`includes` folder.  
 2\. Then include it in your code and start using the library:
 
 ```pawn
