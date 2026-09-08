@@ -8,21 +8,21 @@
 
 ######
 
-Pawn-humanize is a utility library inspired by
-[go-humanize](https://github.com/dustin/go-humanize). It provides a collection
-of functions that turn machine-friendly data into formats that are easier for
-humans to read and understand.
+This utility library, inspired by [go-humanize](https://github.com/dustin/go-humanize),
+provides a collection of functions that turn machine-friendly data into formats 
+that are easier for humans to read and understand.
 
-Whether you need to display numbers with thousands separators, convert integers
-into words, format ordinals, or turn color codes into recognizable color names.
-Pawn-humanize handles the little details that make your output feel natural and
+Whether you need to turn color codes into recognizable color names, display
+numbers with delimiters, convert numbers into words or format ordinals. This
+library handles the little details that make your output feel natural and
 readable.
 
 ### Installation
 
-You can install the library either manually or using Sampctl, depending on your workflow.
+You can install the library either manually or using `sampctl`, depending on 
+your workflow:
 
-#### Standard
+#### Installing manually
 
 1\. Download the `humanize.inc` file and place it in your `includes` folder.  
 2\. Then include it in your code and start using the library:
@@ -31,7 +31,7 @@ You can install the library either manually or using Sampctl, depending on your 
 #include <humanize>
 ```
 
-#### Sampctl
+#### Installing via sampctl
 
 1\. Run the following command to install the library:
 
@@ -47,23 +47,7 @@ sampctl package install demian-gg/pawn-humanize
 
 ### Features
 
-The following helpers format numeric and color values into human-friendly strings for use in chat, dialogs, and logs. See below for usage examples and function signatures.
-
-#### Thousands Seperators
-
-```
-0 -> 0
-100 -> 100
-1000 -> 1,000
-1000000 -> 1,000,000
--100000 -> -100,000
-```
-
-```C
-HumanizeThousand(integer, dest[], maxLength = sizeof dest, delimiter[] = ",")
-```
-
-#### Colors
+#### HumanizeColor()
 
 ```
 0xA86420FF -> "Chocolate Brown"
@@ -75,7 +59,21 @@ HumanizeThousand(integer, dest[], maxLength = sizeof dest, delimiter[] = ",")
 HumanizeColor(color, dest[], maxLength = sizeof dest)
 ```
 
-#### Numbers to words
+#### HumanizeNumberDelimited()
+
+```
+0 -> 0
+100 -> 100
+1000 -> 1,000
+1000000 -> 1,000,000
+-100000 -> -100,000
+```
+
+```C
+HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, delimiter[] = ",")
+```
+
+#### HumanizeNumberWords()
 
 ```
 1000 -> "one thousand"
@@ -84,10 +82,10 @@ HumanizeColor(color, dest[], maxLength = sizeof dest)
 ```
 
 ```C
-HumanizeNumber(number, dest[], maxLength = sizeof dest)
+HumanizeNumberWords(number, dest[], maxLength = sizeof dest)
 ```
 
-#### Ordinals
+#### HumanizeOrdinal()
 
 ```
 0 -> 0th
@@ -104,6 +102,11 @@ HumanizeOrdinal(number, dest[], maxLength = sizeof dest)
 
 ### License
 
-This project is licensed under the MIT License. This license reflects our commitment to keeping the software open and accessible, while giving developers maximal freedom in how they use it. The MIT License is a permissive open-source license that allows anyone to use, modify, and distribute the software, including in commercial and closed-source projects, as long as the original copyright notice and license terms are preserved.
+This project is licensed under the MIT License. This license reflects our 
+commitment to keeping the software open and accessible, while giving developers 
+maximal freedom in how they use it. The MIT License is a permissive open-source 
+license that allows anyone to use, modify, and distribute the software, 
+including in commercial and closed-source projects, as long as the original 
+copyright notice and license terms are preserved.
 
 For more details, see `LICENSE.md`.

@@ -2,7 +2,7 @@
 
 main() {
     // ---
-    // Thousands Seperator
+    // Delimited numbers
     // ---
     new numbers[] = {
         10, 100, 1000, 10000, 100000, 1000000, -100000
@@ -10,14 +10,14 @@ main() {
 
     new result[14 + 1];
     for(new i = 0; i < sizeof(numbers); i++){
-        HumanizeThousand(numbers[i], result);
+        HumanizeNumberDelimited(numbers[i], result);
         print(result);
     }
 
     // You can change the delimiter. By default, the delimiter
     // is a comma.
     for(new i = 0; i < sizeof(numbers); i++){
-        HumanizeThousand(numbers[i], result, sizeof(result), ".");
+        HumanizeNumberDelimited(numbers[i], result, sizeof(result), ".");
         print(result);
     }
 
@@ -46,17 +46,17 @@ main() {
     }
 
     // ---
-    // Numbers
+    // Numbers to words
     // ---
     new number[500];
-    HumanizeNumber(0, number); // "zero"
+    HumanizeNumberWords(0, number); // "zero"
     print(number);
-    HumanizeNumber(1000, number); // "one thousand"
+    HumanizeNumberWords(1000, number); // "one thousand"
     print(number);
-    HumanizeNumber(1234, number); // "one thousand two hundred thirty-four"
+    HumanizeNumberWords(1234, number); // "one thousand two hundred thirty-four"
     print(number);
-    HumanizeNumber(12345, number); // "twelve thousand three hundred forty-five"
+    HumanizeNumberWords(12345, number); // "twelve thousand three hundred forty-five"
     print(number);
-    HumanizeNumber(-12345, number); // "minus twelve thousand three hundred forty-five"
+    HumanizeNumberWords(-12345, number); // "negative twelve thousand three hundred forty-five"
     print(number);
 }

@@ -3,20 +3,15 @@
 #endif
 #define _humanize_included
 
-// ---
-// Declarations
-// ---
-
-static enum E_COLOR_DATA
+static enum E_NAMED_COLOR
 {
-    COLOR_DATA_NAME[32],
-    COLOR_DATA_R,
-    COLOR_DATA_G,
-    COLOR_DATA_B
+    NAMED_COLOR_NAME[32],
+    NAMED_COLOR_RED,
+    NAMED_COLOR_GREEN,
+    NAMED_COLOR_BLUE
 };
 
-// ColorData is a list of colors used by the HumanizeColor function.
-static const colorData[][E_COLOR_DATA] =
+static const namedColors[][E_NAMED_COLOR] =
 {
     {"Indian Red", 176, 23, 31},
     {"Crimson", 220, 20, 60},
@@ -121,13 +116,13 @@ static const colorData[][E_COLOR_DATA] =
     {"Black", 0, 0, 0}
 };
 
-static enum E_BIG_NUMBER
+static enum E_NUMBER_MAGNITUDE
 {
-    BIG_NUMBER,
-    BIG_NUMBER_NAME[32]
+    NUMBER_MAGNITUDE_VALUE,
+    NUMBER_MAGNITUDE_WORD[32]
 }
 
-static const bigNumbers[][E_BIG_NUMBER] =
+static const numberMagnitudes[][E_NUMBER_MAGNITUDE] =
 {
     {1000000000, "billion"},
     {1000000, "million"},
@@ -135,29 +130,33 @@ static const bigNumbers[][E_BIG_NUMBER] =
     {100, "hundred"}
 };
 
-static const numberUnits[][] = 
+static const cardinalUnits[][] =
 {
-    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-    "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
-    "nineteen"
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+    "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+    "sixteen", "seventeen", "eighteen", "nineteen"
 };
 
-static const numberTens[][] =
+static const cardinalTens[][] =
 {
-    "zero", "ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"
+    "zero", "ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+    "eighty", "ninety"
 };
 
-// ---
-// External
-// ---
-
-// HumanizeColor takes in a color, then finds the most similar colour in
-// the colorData list and passes that colors name to dest by reference.
-//
-// Example :
-// 0xA86420FF -> "Chocolate Brown"
-// 0x42f44eFF -> "Lime Green"
-//
+/**
+ * <summary>
+ * Finds the closest named color and writes its name to a destination buffer.
+ * </summary>
+ *
+ * <param name="color">The color in RGBA format.</param>
+ * <param name="dest">The buffer in which to store the color name.</param>
+ * <param name="maxLength">The capacity of the destination buffer.</param>
+ *
+ * <example>
+ * 0xA86420FF -> "Chocolate Brown"
+ * 0x42F44EFF -> "Lime Green"
+ * </example>
+ */
 stock HumanizeColor(color, dest[], maxLength = sizeof dest)
 {
     new r = (color >> 6*4) & 0xFF,
@@ -165,12 +164,12 @@ stock HumanizeColor(color, dest[], maxLength = sizeof dest)
         b = (color >> 2*4) & 0xFF;
 
     new closestColor, Float:smallestDifference = Float:0x7F800000, Float:difference;
-    for(new i = 0; i < sizeof(colorData); i++)
+    for(new i = 0; i < sizeof(namedColors); i++)
     {
         difference = VectorSize(
-            colorData[i][COLOR_DATA_R] - r,
-            colorData[i][COLOR_DATA_G] - g,
-            colorData[i][COLOR_DATA_B] - b
+            namedColors[i][NAMED_COLOR_RED] - r,
+            namedColors[i][NAMED_COLOR_GREEN] - g,
+            namedColors[i][NAMED_COLOR_BLUE] - b
         );
 
         if(difference == 0.0)
@@ -186,24 +185,30 @@ stock HumanizeColor(color, dest[], maxLength = sizeof dest)
     }
 
     dest[0] = EOS;
-    strcat(dest, colorData[closestColor][COLOR_DATA_NAME], maxLength);
+    strcat(dest, namedColors[closestColor][NAMED_COLOR_NAME], maxLength);
 }
+// Alias for spelling variations.
 #define HumanizeColour HumanizeColor
 
-// HumanizeThousand takes in an integer and passes the result to
-// dest[] by reference.
-//
-// The result contains the number provided with the specified
-// delimiter put in.
-//
-// Example :
-// 0 -> 0
-// 100 -> 100
-// 1000 -> 1,000
-// 1000000 -> 1,000,000
-// -100000 -> -100,000
-//
-stock HumanizeThousand(integer, dest[], maxLength = sizeof dest, delimiter[] = ",")
+/**
+ * <summary>
+ * Formats an integer with a delimiter between each group of three digits.
+ * </summary>
+ *
+ * <param name="integer">The integer to format.</param>
+ * <param name="dest">The buffer in which to store the formatted number.</param>
+ * <param name="maxLength">The capacity of the destination buffer.</param>
+ * <param name="delimiter">The delimiter to insert between digit groups.</param>
+ *
+ * <example>
+ * 0 -> "0"
+ * 100 -> "100"
+ * 1000 -> "1,000"
+ * 1000000 -> "1,000,000"
+ * -100000 -> "-100,000"
+ * </example>
+ */
+stock HumanizeNumberDelimited(integer, dest[], maxLength = sizeof dest, delimiter[] = ",")
 {
     new string[14 + 1], cursor;
 
@@ -223,59 +228,26 @@ stock HumanizeThousand(integer, dest[], maxLength = sizeof dest, delimiter[] = "
     dest[0] = EOS;
     strcat(dest, string, maxLength);
 }
-// Alias for backwards-compatability
-#define HumanizeComma HumanizeThousand
+// Aliases for backward compatibility.
+#define HumanizeThousand HumanizeNumberDelimited
+#define HumanizeComma HumanizeNumberDelimited
 
-// HumanizeOrdinal takes in a number and turns it into a rank/ordinal
-// format, then passes that over to dest by reference.
-//
-// Returns 1 if everything went well, and 0 if the number specified is
-// negative.
-//
-// Example :
-// 0 -> 0th
-// 1 -> 1st
-// 2 -> 2nd
-// 3 -> 3rd
-// 4 -> 4th
-//
-stock HumanizeOrdinal(number, dest[], maxLength = sizeof dest)
-{
-    dest[0] = EOS;
-
-    valstr(dest, number);
-    if(number < 0)
-    {
-        return 0;
-    }
-    
-    number %= 100;
-    if(11 <= number <= 13)
-    {
-        strcat(dest,"th",maxLength);
-    }
-    else
-    {   
-        switch(number % 10)
-        {
-            case 1 : strcat(dest, "st",maxLength);
-            case 2 : strcat(dest, "nd",maxLength);
-            case 3 : strcat(dest, "rd",maxLength);
-            default : strcat(dest, "th",maxLength);
-        }
-    }
-
-    return 1;
-}
-
-// HumanizeNumber transates numbers into words.
-//
-// Example :
-// 1000 -> "one thousand"
-// 1234 -> "one thousand two hundred thirty-four"
-// -1234 -> "negative one thousand two hundred thirty-four"
-//
-stock HumanizeNumber(number, dest[], maxLength = sizeof dest)
+/**
+ * <summary>
+ * Converts an integer to its English-language representation.
+ * </summary>
+ *
+ * <param name="number">The integer to convert.</param>
+ * <param name="dest">The buffer in which to store the resulting words.</param>
+ * <param name="maxLength">The capacity of the destination buffer.</param>
+ *
+ * <example>
+ * 1000 -> "one thousand"
+ * 1234 -> "one thousand two hundred thirty-four"
+ * -1234 -> "negative one thousand two hundred thirty-four"
+ * </example>
+ */
+stock HumanizeNumberWords(number, dest[], maxLength = sizeof dest)
 {
     dest[0] = EOS;
 
@@ -291,16 +263,16 @@ stock HumanizeNumber(number, dest[], maxLength = sizeof dest)
     }
 
     new temp[500];
-    
-    for(new i = 0; i < sizeof(bigNumbers); i++)
+
+    for(new i = 0; i < sizeof(numberMagnitudes); i++)
     {
-        if(number >= bigNumbers[i][BIG_NUMBER])
+        if(number >= numberMagnitudes[i][NUMBER_MAGNITUDE_VALUE])
         {
-            HumanizeNumber(number / bigNumbers[i][BIG_NUMBER], temp);
-            format(temp, sizeof(temp), "%s %s ", temp, bigNumbers[i][BIG_NUMBER_NAME]);
+            HumanizeNumberWords(number / numberMagnitudes[i][NUMBER_MAGNITUDE_VALUE], temp);
+            format(temp, sizeof(temp), "%s %s ", temp, numberMagnitudes[i][NUMBER_MAGNITUDE_WORD]);
             strcat(dest, temp, maxLength);
             
-            number %= bigNumbers[i][BIG_NUMBER];
+            number %= numberMagnitudes[i][NUMBER_MAGNITUDE_VALUE];
         }
     }
 
@@ -308,16 +280,72 @@ stock HumanizeNumber(number, dest[], maxLength = sizeof dest)
     {
         if(number < 20)
         {
-            strcat(dest, numberUnits[number], maxLength);
+            strcat(dest, cardinalUnits[number], maxLength);
         }
         else
         {
-            strcat(dest, numberTens[number / 10], maxLength);
+            strcat(dest, cardinalTens[number / 10], maxLength);
             if (number % 10 > 0)
             {
-                format(temp, sizeof(temp), "-%s", numberUnits[number % 10]);
+                format(temp, sizeof(temp), "-%s", cardinalUnits[number % 10]);
                 strcat(dest, temp, maxLength);
             }
         }
     }
+
+    new length = strlen(dest);
+    if(length > 0 && dest[length - 1] == ' ')
+    {
+        dest[length - 1] = EOS;
+    }
+}
+// Alias for backward compatibility.
+#define HumanizeNumber HumanizeNumberWords
+
+/**
+ * <summary>
+ * Formats a non-negative integer as an ordinal number.
+ * </summary>
+ *
+ * <param name="number">The integer to format.</param>
+ * <param name="dest">The buffer in which to store the ordinal.</param>
+ * <param name="maxLength">The capacity of the destination buffer.</param>
+ *
+ * <returns>1 on success, or 0 if the number is negative.</returns>
+ *
+ * <example>
+ * 0 -> "0th"
+ * 1 -> "1st"
+ * 2 -> "2nd"
+ * 3 -> "3rd"
+ * 4 -> "4th"
+ * </example>
+ */
+stock HumanizeOrdinal(number, dest[], maxLength = sizeof dest)
+{
+    dest[0] = EOS;
+
+    valstr(dest, number);
+    if(number < 0)
+    {
+        return 0;
+    }
+
+    number %= 100;
+    if(11 <= number <= 13)
+    {
+        strcat(dest,"th",maxLength);
+    }
+    else
+    {
+        switch(number % 10)
+        {
+            case 1 : strcat(dest, "st",maxLength);
+            case 2 : strcat(dest, "nd",maxLength);
+            case 3 : strcat(dest, "rd",maxLength);
+            default : strcat(dest, "th",maxLength);
+        }
+    }
+
+    return 1;
 }
